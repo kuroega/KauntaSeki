@@ -1,0 +1,10 @@
+# macOS
+.DS_Store
+
+# Xcode 用户本地状态（断点、窗口布局等，不进版本库）
+xcuserdata/
+*.xcuserstate
+
+# 构建产物
+build/
+DerivedData/
