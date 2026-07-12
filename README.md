@@ -12,8 +12,11 @@ macOS Tahoe 上极轻量的 Bartender 替代品：一条悬浮在菜单栏正下
 [![UI](https://img.shields.io/badge/SwiftUI-Liquid%20Glass-8A2BE2)](https://developer.apple.com/design/)
 [![API](https://img.shields.io/badge/100%25-Public%20API-2ea44f)](#设计原则为什么坚持公开-api)
 [![Tests](https://img.shields.io/badge/Swift%20Testing-55%20cases-success)](#测试)
+[![License](https://img.shields.io/badge/License-GPL--3.0-blue)](LICENSE)
 
-<!-- TODO: 截图占位 —— 隐藏态的菜单栏 + 展开的 KauntaSeki Bar -->
+<img src="docs/demo.svg" alt="KauntaSeki 演示：点击 ‹ 收起菜单栏图标 → 第二行 Liquid Glass Bar 展示真实图标 → 点击图标菜单就地镜像弹出" width="840">
+
+<sub>▲ 示意动画（12s 循环）：收起 → Bar 展开 → 菜单就地镜像弹出</sub>
 
 </div>
 
@@ -160,6 +163,11 @@ xcodebuild test -project KauntaSeki.xcodeproj -scheme KauntaSeki -destination 'p
 - 菜单镜像只覆盖菜单型状态项；弹出 popover / 自绘窗口的项目会回退为在原位触发。
 - 子菜单多为懒加载，镜像菜单可能只有顶层完整。
 - 单屏假设：跨多屏幕（不同缩放比）的像素/点换算取同一 K。
+
+## 📄 许可
+
+本项目以 [GNU General Public License v3.0](LICENSE) 发布。
+你可以自由使用、修改与分发，但衍生作品必须以相同许可开源。
 
 ---
 

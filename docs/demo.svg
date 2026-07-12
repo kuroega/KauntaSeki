@@ -1,0 +1,204 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="500" viewBox="0 0 880 500" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif">
+  <title>KauntaSeki 演示：收起菜单栏图标 → 第二行 Liquid Glass Bar → 菜单就地镜像弹出</title>
+
+  <defs>
+    <!-- 桌面墙纸渐变（Tahoe 风） -->
+    <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#151238"/>
+      <stop offset="0.5" stop-color="#3a1d5e"/>
+      <stop offset="1" stop-color="#0b2e52"/>
+    </linearGradient>
+    <!-- 玻璃面板渐变 -->
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.08"/>
+    </linearGradient>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="26"/>
+    </filter>
+    <filter id="panelShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+
+    <!-- 桌面圆角裁剪 -->
+    <clipPath id="desktopClip"><rect x="20" y="20" width="840" height="420" rx="18"/></clipPath>
+    <!-- 可隐藏区裁剪：图标滑出这个窗口即干净消失 -->
+    <clipPath id="hideClip"><rect x="470" y="20" width="175" height="30"/></clipPath>
+
+    <!-- 四枚第三方图标（中心 0,0，供菜单栏与 Bar 复用） -->
+    <g id="icoWave">
+      <circle r="7.5" fill="#2dd4bf"/>
+      <path d="M -4.5 0.8 Q -2.2 -3.2 0 0.8 T 4.5 0.8" fill="none" stroke="#08312b" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
+    <g id="icoBolt">
+      <rect x="-7" y="-7" width="14" height="14" rx="4" fill="#fb923c"/>
+      <path d="M 1.5 -5 L -3.5 1 L -0.5 1 L -1.5 5 L 3.5 -1 L 0.5 -1 Z" fill="#442200"/>
+    </g>
+    <g id="icoRing">
+      <circle r="5.8" fill="none" stroke="#a78bfa" stroke-width="3.4"/>
+    </g>
+    <g id="icoDiamond">
+      <rect x="-6" y="-6" width="12" height="12" rx="2.5" fill="#4ade80" transform="rotate(45)"/>
+    </g>
+
+    <!-- 光标（黑体白边，尖端在 0,0） -->
+    <g id="cursor">
+      <path d="M 0 0 L 0 16.2 L 4.6 12.6 L 7.5 18.8 L 10.3 17.4 L 7.4 11.2 L 12.4 10.8 Z"
+            fill="#111111" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+    </g>
+  </defs>
+
+  <!-- ===== 桌面 ===== -->
+  <g clip-path="url(#desktopClip)">
+    <rect x="20" y="20" width="840" height="420" fill="url(#wall)"/>
+    <ellipse cx="210" cy="390" rx="190" ry="120" fill="#7c5cff" opacity="0.20" filter="url(#soft)"/>
+    <ellipse cx="720" cy="140" rx="170" ry="110" fill="#2ec5ff" opacity="0.13" filter="url(#soft)"/>
+
+    <!-- ===== 菜单栏 ===== -->
+    <rect x="20" y="20" width="840" height="30" fill="#0f101c" opacity="0.74"/>
+
+    <!-- 左侧：App 菜单 -->
+    <g fill="#ffffff" font-size="12.5">
+      <text x="42" y="39" font-weight="700" opacity="0.95">访达</text>
+      <text x="84" y="39" opacity="0.72">文件</text>
+      <text x="122" y="39" opacity="0.72">编辑</text>
+      <text x="160" y="39" opacity="0.72">显示</text>
+      <text x="198" y="39" opacity="0.72">前往</text>
+      <text x="236" y="39" opacity="0.72">窗口</text>
+      <text x="274" y="39" opacity="0.72">帮助</text>
+    </g>
+
+    <!-- 可隐藏图标（| 左侧，收起时滑出裁剪窗）-->
+    <g clip-path="url(#hideClip)">
+      <g>
+        <animateTransform attributeName="transform" type="translate" dur="12s" repeatCount="indefinite"
+          keyTimes="0;0.20;0.27;0.86;0.93;1" values="0 0;0 0;-520 0;-520 0;0 0;0 0"/>
+        <animate attributeName="opacity" dur="12s" repeatCount="indefinite"
+          keyTimes="0;0.20;0.26;0.86;0.93;1" values="1;1;0;0;1;1"/>
+        <use href="#icoWave"    x="520" y="35"/>
+        <use href="#icoBolt"    x="554" y="35"/>
+        <use href="#icoRing"    x="588" y="35"/>
+        <use href="#icoDiamond" x="622" y="35"/>
+      </g>
+    </g>
+
+    <!-- 撑开器分隔线 |（真实 App 在隐藏态会清掉它，动画同步淡出）-->
+    <line x1="650" y1="27.5" x2="650" y2="42.5" stroke="#ffffff" stroke-width="1.4" opacity="0.55">
+      <animate attributeName="opacity" dur="12s" repeatCount="indefinite"
+        keyTimes="0;0.20;0.27;0.86;0.93;1" values="0.55;0.55;0;0;0.55;0.55"/>
+    </line>
+
+    <!-- 箭头开关 ‹ / ›（收起后翻转）-->
+    <g stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M 671 29.5 L 665 35 L 671 40.5">
+        <animate attributeName="opacity" dur="12s" repeatCount="indefinite"
+          keyTimes="0;0.255;0.27;0.865;0.88;1" values="1;1;0;0;1;1"/>
+      </path>
+      <path d="M 665 29.5 L 671 35 L 665 40.5">
+        <animate attributeName="opacity" dur="12s" repeatCount="indefinite"
+          keyTimes="0;0.255;0.27;0.865;0.88;1" values="0;0;1;1;0;0"/>
+      </path>
+    </g>
+
+    <!-- 常驻系统区：Wi-Fi、电池、KauntaSeki 图标、时钟 -->
+    <g stroke="#ffffff" fill="none" stroke-linecap="round" opacity="0.92">
+      <!-- Wi-Fi -->
+      <path d="M 694 33.5 Q 700 28.5 706 33.5" stroke-width="1.7"/>
+      <path d="M 696.5 36.5 Q 700 33.5 703.5 36.5" stroke-width="1.7"/>
+      <circle cx="700" cy="39.6" r="1.15" fill="#ffffff" stroke="none"/>
+      <!-- 电池 -->
+      <rect x="722" y="29.5" width="20" height="11" rx="3" stroke-width="1.4"/>
+      <rect x="724" y="31.5" width="12.5" height="7" rx="1.6" fill="#ffffff" stroke="none"/>
+      <path d="M 743.5 32.8 v 4.4" stroke-width="1.7"/>
+    </g>
+    <!-- KauntaSeki：rectangle.split.2x1 -->
+    <g stroke="#ffffff" fill="none" stroke-width="1.5">
+      <rect x="757" y="29" width="17" height="12" rx="3"/>
+      <line x1="765.5" y1="29" x2="765.5" y2="41"/>
+    </g>
+    <text x="792" y="39.5" fill="#ffffff" font-size="12.5" opacity="0.95">14:32</text>
+
+    <!-- ===== KauntaSeki Bar（Liquid Glass 第二行）===== -->
+    <g filter="url(#panelShadow)">
+      <animate attributeName="opacity" dur="12s" repeatCount="indefinite"
+        keyTimes="0;0.37;0.42;0.85;0.90;1" values="0;0;1;1;0;0"/>
+      <animateTransform attributeName="transform" type="translate" dur="12s" repeatCount="indefinite"
+        keyTimes="0;0.37;0.42;0.85;0.90;1" values="0 -10;0 -10;0 0;0 0;0 -8;0 -8"/>
+      <rect x="595" y="58" width="255" height="40" rx="13" fill="url(#glass)" stroke="#ffffff" stroke-opacity="0.32" stroke-width="1"/>
+      <!-- 顶部高光，玻璃质感 -->
+      <path d="M 608 59.5 H 837" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1" stroke-linecap="round"/>
+      <use href="#icoWave"    x="668" y="78"/>
+      <use href="#icoBolt"    x="704" y="78"/>
+      <use href="#icoRing"    x="740" y="78"/>
+      <use href="#icoDiamond" x="776" y="78"/>
+    </g>
+
+    <!-- ===== 镜像菜单（弹在 Bar 图标正下方）===== -->
+    <g filter="url(#panelShadow)">
+      <animate attributeName="opacity" dur="12s" repeatCount="indefinite"
+        keyTimes="0;0.525;0.555;0.75;0.78;1" values="0;0;1;1;0;0"/>
+      <animateTransform attributeName="transform" type="translate" dur="12s" repeatCount="indefinite"
+        keyTimes="0;0.525;0.555;0.78;1" values="0 -6;0 -6;0 0;0 0;0 0"/>
+      <rect x="640" y="106" width="178" height="102" rx="11" fill="#1c1d2b" opacity="0.96" stroke="#ffffff" stroke-opacity="0.18"/>
+      <!-- 高亮的第一项 -->
+      <rect x="646" y="113" width="166" height="23" rx="6" fill="#3b82f6"/>
+      <rect x="656" y="121.5" width="86" height="6.5" rx="3.25" fill="#ffffff" opacity="0.95"/>
+      <!-- 其余菜单项（占位条）-->
+      <rect x="656" y="147" width="112" height="6.5" rx="3.25" fill="#ffffff" opacity="0.4"/>
+      <rect x="656" y="169" width="70" height="6.5" rx="3.25" fill="#ffffff" opacity="0.4"/>
+      <line x1="648" y1="186" x2="810" y2="186" stroke="#ffffff" stroke-opacity="0.14"/>
+      <rect x="656" y="193" width="52" height="6.5" rx="3.25" fill="#ffffff" opacity="0.4"/>
+    </g>
+
+    <!-- ===== 点击涟漪 ===== -->
+    <g fill="none" stroke="#ffffff">
+      <circle cx="662" cy="36">
+        <animate attributeName="r" dur="12s" repeatCount="indefinite" keyTimes="0;0.18;0.225;1" values="3;3;17;17"/>
+        <animate attributeName="opacity" dur="12s" repeatCount="indefinite" keyTimes="0;0.18;0.185;0.225;1" values="0;0;0.8;0;0"/>
+      </circle>
+      <circle cx="765" cy="36">
+        <animate attributeName="r" dur="12s" repeatCount="indefinite" keyTimes="0;0.355;0.40;1" values="3;3;17;17"/>
+        <animate attributeName="opacity" dur="12s" repeatCount="indefinite" keyTimes="0;0.355;0.36;0.40;1" values="0;0;0.8;0;0"/>
+      </circle>
+      <circle cx="704" cy="79">
+        <animate attributeName="r" dur="12s" repeatCount="indefinite" keyTimes="0;0.515;0.56;1" values="3;3;17;17"/>
+        <animate attributeName="opacity" dur="12s" repeatCount="indefinite" keyTimes="0;0.515;0.52;0.56;1" values="0;0;0.8;0;0"/>
+      </circle>
+      <circle cx="662" cy="36">
+        <animate attributeName="r" dur="12s" repeatCount="indefinite" keyTimes="0;0.835;0.88;1" values="3;3;17;17"/>
+        <animate attributeName="opacity" dur="12s" repeatCount="indefinite" keyTimes="0;0.835;0.84;0.88;1" values="0;0;0.8;0;0"/>
+      </circle>
+    </g>
+
+    <!-- ===== 光标 ===== -->
+    <use href="#cursor">
+      <animateTransform attributeName="transform" type="translate" dur="12s" repeatCount="indefinite"
+        calcMode="spline"
+        keyTimes="0;0.10;0.18;0.30;0.355;0.46;0.515;0.78;0.835;0.93;1"
+        keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"
+        values="430 300;430 300;660 34;660 34;763 34;763 34;702 77;702 77;660 34;660 34;430 300"/>
+    </use>
+  </g>
+
+  <!-- 桌面描边 -->
+  <rect x="20" y="20" width="840" height="420" rx="18" fill="none" stroke="#ffffff" stroke-opacity="0.14"/>
+
+  <!-- ===== 分阶段字幕 ===== -->
+  <g text-anchor="middle" font-size="15" font-weight="500">
+    <text x="440" y="477" fill="#8b8fa8">
+      ⌘ 拖到 <tspan fill="#c7cbe6">|</tspan> 左侧标记，点 <tspan fill="#c7cbe6">‹</tspan> 一键收起
+      <animate attributeName="opacity" dur="12s" repeatCount="indefinite"
+        keyTimes="0;0.25;0.28;0.94;0.97;1" values="1;1;0;0;1;1"/>
+    </text>
+    <text x="440" y="477" fill="#8b8fa8" opacity="0">
+      被隐藏的图标以<tspan fill="#c7cbe6">真实像素</tspan>住进第二行 Liquid Glass Bar
+      <animate attributeName="opacity" dur="12s" repeatCount="indefinite"
+        keyTimes="0;0.28;0.31;0.49;0.52;1" values="0;0;1;1;0;0"/>
+    </text>
+    <text x="440" y="477" fill="#8b8fa8" opacity="0">
+      点击 Bar 图标，菜单<tspan fill="#c7cbe6">就地镜像弹出</tspan> — 全程公开 API
+      <animate attributeName="opacity" dur="12s" repeatCount="indefinite"
+        keyTimes="0;0.52;0.55;0.91;0.94;1" values="0;0;1;1;0;0"/>
+    </text>
+  </g>
+</svg>
