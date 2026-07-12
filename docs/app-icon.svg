@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>KauntaSeki App 图标：圆相（ensō）+ 玻璃吧台上的三个座位</title>
+  <defs>
+    <!-- 夜色背景：靛蓝入墨 -->
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#262a52"/>
+      <stop offset="1" stop-color="#0e1022"/>
+    </linearGradient>
+    <!-- 圆相后的微光 -->
+    <radialGradient id="glow" cx="0.5" cy="0.46" r="0.5">
+      <stop offset="0" stop-color="#8f96ff" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#8f96ff" stop-opacity="0"/>
+    </radialGradient>
+    <!-- 吧台玻璃 -->
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.20"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.08"/>
+    </linearGradient>
+    <clipPath id="squircle">
+      <rect x="100" y="100" width="824" height="824" rx="186"/>
+    </clipPath>
+    <filter id="iconShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <!-- 底板（squircle + 系统风格投影） -->
+  <rect x="100" y="100" width="824" height="824" rx="186" fill="url(#bg)" filter="url(#iconShadow)"/>
+
+  <g clip-path="url(#squircle)">
+    <rect x="100" y="100" width="824" height="824" fill="url(#glow)"/>
+
+    <!-- 圆相（ensō）：缺口留在右上 —— 不圆满，方得自在。
+         双弧同色叠加模拟笔锋：起笔重（宽 40）、收笔轻（宽 24）。 -->
+    <path d="M 747.6 376.0 A 272 272 0 1 1 559.2 244.1"
+          fill="none" stroke="#e6e1d3" stroke-width="24" stroke-linecap="round"/>
+    <path d="M 747.6 376.0 A 272 272 0 0 1 464.8 779.9"
+          fill="none" stroke="#e6e1d3" stroke-width="32" stroke-linecap="round"/>
+    <path d="M 747.6 376.0 A 272 272 0 0 1 747.6 648.0"
+          fill="none" stroke="#e6e1d3" stroke-width="40" stroke-linecap="round"/>
+
+    <!-- 吧台：横贯圆相的玻璃长凳 -->
+    <rect x="300" y="460" width="424" height="104" rx="52"
+          fill="url(#glass)" stroke="#ffffff" stroke-opacity="0.42" stroke-width="4"/>
+    <!-- 玻璃顶部高光 -->
+    <path d="M 342 466 H 682" stroke="#ffffff" stroke-opacity="0.5" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- 三个座位：两枚石白，一枚暖砂点睛 -->
+    <circle cx="416" cy="512" r="26" fill="#d9dbe4" opacity="0.95"/>
+    <circle cx="512" cy="512" r="26" fill="#d9dbe4" opacity="0.95"/>
+    <circle cx="608" cy="512" r="26" fill="#e5a878"/>
+  </g>
+</svg>
