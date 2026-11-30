@@ -101,11 +101,9 @@ cd KauntaSeki
 xcodebuild build -project KauntaSeki.xcodeproj -scheme KauntaSeki -configuration Release
 ```
 
-或者从 [Releases](https://github.com/kuroega/KauntaSeki/releases) 下载 DMG。没有 Developer ID 证书，就没有公证；没有公证，Gatekeeper 就拦。这是规则，不是委屈。要打开：系统设置的「隐私与安全性」里点「仍要打开」，或者
+自己编译，签名用的是作者的 Team。换成你自己的：Xcode 里 Signing & Capabilities 选你的 Team，或者命令行末尾加 `DEVELOPMENT_TEAM=<你的 Team ID>`。
 
-```bash
-xattr -d com.apple.quarantine /Applications/KauntaSeki.app
-```
+或者从 [Releases](https://github.com/kuroega/KauntaSeki/releases) 下载 DMG。Developer ID 签名，经 Apple 公证，Gatekeeper 放行。拖进「应用程序」，双击就开。
 
 两个权限，各管各的。
 
