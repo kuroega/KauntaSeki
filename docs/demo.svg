@@ -1,14 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="500" viewBox="0 0 880 500" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif">
-  <title>KauntaSeki 演示：收起菜单栏图标 → 第二行 Liquid Glass Bar → 菜单就地镜像弹出</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="500" viewBox="0 0 880 500" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+  <title>KauntaSeki demo: collapse menu bar icons → second-row Liquid Glass Bar → menu mirrored in place</title>
 
   <defs>
-    <!-- 桌面墙纸渐变（Tahoe 风） -->
+    <!-- Desktop wallpaper gradient (Tahoe style) -->
     <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#151238"/>
       <stop offset="0.5" stop-color="#3a1d5e"/>
       <stop offset="1" stop-color="#0b2e52"/>
     </linearGradient>
-    <!-- 玻璃面板渐变 -->
+    <!-- Glass panel gradient -->
     <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#ffffff" stop-opacity="0.22"/>
       <stop offset="1" stop-color="#ffffff" stop-opacity="0.08"/>
@@ -20,12 +20,12 @@
       <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#000000" flood-opacity="0.35"/>
     </filter>
 
-    <!-- 桌面圆角裁剪 -->
+    <!-- Desktop rounded-corner clip -->
     <clipPath id="desktopClip"><rect x="20" y="20" width="840" height="420" rx="18"/></clipPath>
-    <!-- 可隐藏区裁剪：图标滑出这个窗口即干净消失 -->
+    <!-- Hideable-zone clip: icons vanish cleanly once they slide out of this window -->
     <clipPath id="hideClip"><rect x="470" y="20" width="175" height="30"/></clipPath>
 
-    <!-- 四枚第三方图标（中心 0,0，供菜单栏与 Bar 复用） -->
+    <!-- Four third-party icons (centered at 0,0, reused by the menu bar and the Bar) -->
     <g id="icoWave">
       <circle r="7.5" fill="#2dd4bf"/>
       <path d="M -4.5 0.8 Q -2.2 -3.2 0 0.8 T 4.5 0.8" fill="none" stroke="#08312b" stroke-width="1.8" stroke-linecap="round"/>
@@ -41,34 +41,34 @@
       <rect x="-6" y="-6" width="12" height="12" rx="2.5" fill="#4ade80" transform="rotate(45)"/>
     </g>
 
-    <!-- 光标（黑体白边，尖端在 0,0） -->
+    <!-- Cursor (black body, white outline, tip at 0,0) -->
     <g id="cursor">
       <path d="M 0 0 L 0 16.2 L 4.6 12.6 L 7.5 18.8 L 10.3 17.4 L 7.4 11.2 L 12.4 10.8 Z"
             fill="#111111" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
     </g>
   </defs>
 
-  <!-- ===== 桌面 ===== -->
+  <!-- ===== Desktop ===== -->
   <g clip-path="url(#desktopClip)">
     <rect x="20" y="20" width="840" height="420" fill="url(#wall)"/>
     <ellipse cx="210" cy="390" rx="190" ry="120" fill="#7c5cff" opacity="0.20" filter="url(#soft)"/>
     <ellipse cx="720" cy="140" rx="170" ry="110" fill="#2ec5ff" opacity="0.13" filter="url(#soft)"/>
 
-    <!-- ===== 菜单栏 ===== -->
+    <!-- ===== Menu bar ===== -->
     <rect x="20" y="20" width="840" height="30" fill="#0f101c" opacity="0.74"/>
 
-    <!-- 左侧：App 菜单 -->
+    <!-- Left: app menus -->
     <g fill="#ffffff" font-size="12.5">
-      <text x="42" y="39" font-weight="700" opacity="0.95">访达</text>
-      <text x="84" y="39" opacity="0.72">文件</text>
-      <text x="122" y="39" opacity="0.72">编辑</text>
-      <text x="160" y="39" opacity="0.72">显示</text>
-      <text x="198" y="39" opacity="0.72">前往</text>
-      <text x="236" y="39" opacity="0.72">窗口</text>
-      <text x="274" y="39" opacity="0.72">帮助</text>
+      <text x="42" y="39" font-weight="700" opacity="0.95">Finder</text>
+      <text x="100" y="39" opacity="0.72">File</text>
+      <text x="140" y="39" opacity="0.72">Edit</text>
+      <text x="180" y="39" opacity="0.72">View</text>
+      <text x="225" y="39" opacity="0.72">Go</text>
+      <text x="260" y="39" opacity="0.72">Window</text>
+      <text x="322" y="39" opacity="0.72">Help</text>
     </g>
 
-    <!-- 可隐藏图标（| 左侧，收起时滑出裁剪窗）-->
+    <!-- Hideable icons (left of |; slide out of the clip window when collapsed) -->
     <g clip-path="url(#hideClip)">
       <g>
         <animateTransform attributeName="transform" type="translate" dur="12s" repeatCount="indefinite"
@@ -82,13 +82,13 @@
       </g>
     </g>
 
-    <!-- 撑开器分隔线 |（真实 App 在隐藏态会清掉它，动画同步淡出）-->
+    <!-- Expander divider | (the real app clears it while hidden; faded out in sync here) -->
     <line x1="650" y1="27.5" x2="650" y2="42.5" stroke="#ffffff" stroke-width="1.4" opacity="0.55">
       <animate attributeName="opacity" dur="12s" repeatCount="indefinite"
         keyTimes="0;0.20;0.27;0.86;0.93;1" values="0.55;0.55;0;0;0.55;0.55"/>
     </line>
 
-    <!-- 箭头开关 ‹ / ›（收起后翻转）-->
+    <!-- Chevron toggle ‹ / › (flips after collapsing) -->
     <g stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none">
       <path d="M 671 29.5 L 665 35 L 671 40.5">
         <animate attributeName="opacity" dur="12s" repeatCount="indefinite"
@@ -100,13 +100,13 @@
       </path>
     </g>
 
-    <!-- 常驻系统区：Wi-Fi、电池、KauntaSeki 图标、时钟 -->
+    <!-- Always-visible system area: Wi-Fi, battery, KauntaSeki icon, clock -->
     <g stroke="#ffffff" fill="none" stroke-linecap="round" opacity="0.92">
       <!-- Wi-Fi -->
       <path d="M 694 33.5 Q 700 28.5 706 33.5" stroke-width="1.7"/>
       <path d="M 696.5 36.5 Q 700 33.5 703.5 36.5" stroke-width="1.7"/>
       <circle cx="700" cy="39.6" r="1.15" fill="#ffffff" stroke="none"/>
-      <!-- 电池 -->
+      <!-- Battery -->
       <rect x="722" y="29.5" width="20" height="11" rx="3" stroke-width="1.4"/>
       <rect x="724" y="31.5" width="12.5" height="7" rx="1.6" fill="#ffffff" stroke="none"/>
       <path d="M 743.5 32.8 v 4.4" stroke-width="1.7"/>
@@ -118,14 +118,14 @@
     </g>
     <text x="792" y="39.5" fill="#ffffff" font-size="12.5" opacity="0.95">14:32</text>
 
-    <!-- ===== KauntaSeki Bar（Liquid Glass 第二行）===== -->
+    <!-- ===== KauntaSeki Bar (Liquid Glass second row) ===== -->
     <g filter="url(#panelShadow)">
       <animate attributeName="opacity" dur="12s" repeatCount="indefinite"
         keyTimes="0;0.37;0.42;0.85;0.90;1" values="0;0;1;1;0;0"/>
       <animateTransform attributeName="transform" type="translate" dur="12s" repeatCount="indefinite"
         keyTimes="0;0.37;0.42;0.85;0.90;1" values="0 -10;0 -10;0 0;0 0;0 -8;0 -8"/>
       <rect x="595" y="58" width="255" height="40" rx="13" fill="url(#glass)" stroke="#ffffff" stroke-opacity="0.32" stroke-width="1"/>
-      <!-- 顶部高光，玻璃质感 -->
+      <!-- Top highlight for a glass look -->
       <path d="M 608 59.5 H 837" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1" stroke-linecap="round"/>
       <use href="#icoWave"    x="668" y="78"/>
       <use href="#icoBolt"    x="704" y="78"/>
@@ -133,24 +133,24 @@
       <use href="#icoDiamond" x="776" y="78"/>
     </g>
 
-    <!-- ===== 镜像菜单（弹在 Bar 图标正下方）===== -->
+    <!-- ===== Mirrored menu (opens directly below the Bar icon) ===== -->
     <g filter="url(#panelShadow)">
       <animate attributeName="opacity" dur="12s" repeatCount="indefinite"
         keyTimes="0;0.525;0.555;0.75;0.78;1" values="0;0;1;1;0;0"/>
       <animateTransform attributeName="transform" type="translate" dur="12s" repeatCount="indefinite"
         keyTimes="0;0.525;0.555;0.78;1" values="0 -6;0 -6;0 0;0 0;0 0"/>
       <rect x="640" y="106" width="178" height="102" rx="11" fill="#1c1d2b" opacity="0.96" stroke="#ffffff" stroke-opacity="0.18"/>
-      <!-- 高亮的第一项 -->
+      <!-- Highlighted first item -->
       <rect x="646" y="113" width="166" height="23" rx="6" fill="#3b82f6"/>
       <rect x="656" y="121.5" width="86" height="6.5" rx="3.25" fill="#ffffff" opacity="0.95"/>
-      <!-- 其余菜单项（占位条）-->
+      <!-- Remaining menu items (placeholder bars) -->
       <rect x="656" y="147" width="112" height="6.5" rx="3.25" fill="#ffffff" opacity="0.4"/>
       <rect x="656" y="169" width="70" height="6.5" rx="3.25" fill="#ffffff" opacity="0.4"/>
       <line x1="648" y1="186" x2="810" y2="186" stroke="#ffffff" stroke-opacity="0.14"/>
       <rect x="656" y="193" width="52" height="6.5" rx="3.25" fill="#ffffff" opacity="0.4"/>
     </g>
 
-    <!-- ===== 点击涟漪 ===== -->
+    <!-- ===== Click ripple ===== -->
     <g fill="none" stroke="#ffffff">
       <circle cx="662" cy="36">
         <animate attributeName="r" dur="12s" repeatCount="indefinite" keyTimes="0;0.18;0.225;1" values="3;3;17;17"/>
@@ -170,7 +170,7 @@
       </circle>
     </g>
 
-    <!-- ===== 光标 ===== -->
+    <!-- ===== Cursor ===== -->
     <use href="#cursor">
       <animateTransform attributeName="transform" type="translate" dur="12s" repeatCount="indefinite"
         calcMode="spline"
@@ -180,23 +180,23 @@
     </use>
   </g>
 
-  <!-- 桌面描边 -->
+  <!-- Desktop outline -->
   <rect x="20" y="20" width="840" height="420" rx="18" fill="none" stroke="#ffffff" stroke-opacity="0.14"/>
 
-  <!-- ===== 分阶段字幕 ===== -->
+  <!-- ===== Staged captions ===== -->
   <g text-anchor="middle" font-size="15" font-weight="500">
     <text x="440" y="477" fill="#8b8fa8">
-      ⌘ 拖到 <tspan fill="#c7cbe6">|</tspan> 左侧标记，点 <tspan fill="#c7cbe6">‹</tspan> 一键收起
+      ⌘-drag icons left of <tspan fill="#c7cbe6">|</tspan>, then click <tspan fill="#c7cbe6">‹</tspan> to collapse them
       <animate attributeName="opacity" dur="12s" repeatCount="indefinite"
         keyTimes="0;0.25;0.28;0.94;0.97;1" values="1;1;0;0;1;1"/>
     </text>
     <text x="440" y="477" fill="#8b8fa8" opacity="0">
-      被隐藏的图标以<tspan fill="#c7cbe6">真实像素</tspan>住进第二行 Liquid Glass Bar
+      Hidden icons move to a second-row Liquid Glass Bar as <tspan fill="#c7cbe6">real pixels</tspan>
       <animate attributeName="opacity" dur="12s" repeatCount="indefinite"
         keyTimes="0;0.28;0.31;0.49;0.52;1" values="0;0;1;1;0;0"/>
     </text>
     <text x="440" y="477" fill="#8b8fa8" opacity="0">
-      点击 Bar 图标，菜单<tspan fill="#c7cbe6">就地镜像弹出</tspan> — 全程公开 API
+      Click an icon in the Bar and its menu <tspan fill="#c7cbe6">opens right there</tspan> — public API only
       <animate attributeName="opacity" dur="12s" repeatCount="indefinite"
         keyTimes="0;0.52;0.55;0.91;0.94;1" values="0;0;1;1;0;0"/>
     </text>
